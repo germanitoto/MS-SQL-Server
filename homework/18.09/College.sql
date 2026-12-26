@@ -45,7 +45,7 @@ BEGIN
  FROM Events WHERE @year IS NULL OR Y=@year GROUP BY Y ORDER BY Y;
 END;
 GO
--- Выделить эти запросы для снимка кода и результата.
+-- Пример вызова функции и отчёт за 2026 год.
 SELECT [Длина],[Верхний],[Реверс],[Модуль],[Вниз],[Год]
 FROM dbo.fn_BuiltInFunctionsDemo(N'SQL Server',-16.75);
 EXEC dbo.usp_StudentsInOutDiff @year=2026;
