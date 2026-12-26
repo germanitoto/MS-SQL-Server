@@ -1,0 +1,12 @@
+digraph books {
+graph [rankdir=LR,bgcolor="white",pad=.25,ranksep=.65,nodesep=.45,labelloc=t,label="BookStoreDB   /   Связи таблиц\n ",fontname="DejaVu Sans Bold",fontsize=18,fontcolor="#17324a"];
+node [shape=record,style="filled,rounded",fillcolor="#edf6fa",fontname="DejaVu Sans",color="#457493",margin=".16,.12",fontcolor="#153653"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#197766",fontcolor="#197766"];
+a [label="{Authors|PK  AuthorID\lFullName\lCountry\l}"];
+b [label="{Books|PK  BookID\lFK  AuthorID\lTitle\lPrice\l}"];
+o [label="{Orders|PK  OrderID\lOrderDate\lCustomerName\l}"];
+d [label="{OrderDetails|PK, FK  OrderID\lPK, FK  BookID\lQty\lUnitPrice\l}",fillcolor="#dcf6ec"];
+p [label="{Promocodes|PK  Code\lDiscountPct\lValidUntil\l}",fillcolor="#fff3dd"];
+a->b [label="1 : N"]; b->d [label="1 : N"]; o->d [label="1 : N"];
+{rank=same;b;o;} {rank=same;a;p;}
+}
