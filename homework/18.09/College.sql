@@ -46,9 +46,9 @@ BEGIN
 END;
 GO
 -- Пример вызова функции и отчёт за 2026 год.
-SELECT [Длина],[Верхний],[Реверс],[Модуль],[Вниз],[Год]
+SELECT [Длина], [Верхний], [Реверс], [Модуль], [Вниз], [Год]
 FROM dbo.fn_BuiltInFunctionsDemo(N'SQL Server',-16.75);
-EXEC dbo.usp_StudentsInOutDiff @year=2026;
+EXEC dbo.usp_StudentsInOutDiff @year = 2026;
 GO
 SELECT * FROM dbo.fn_BuiltInFunctionsDemo(N'SQL Server',-16.75);
 EXEC dbo.usp_StudentsInOutDiff;
