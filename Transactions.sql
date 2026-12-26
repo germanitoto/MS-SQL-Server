@@ -1,0 +1,28 @@
+﻿:ON ERROR EXIT
+USE GS_Class;
+GO
+CREATE TABLE dbo.TxDemo(ID int PRIMARY KEY, Amount int NOT NULL);
+BEGIN TRAN;
+INSERT dbo.TxDemo VALUES (1,100),(2,200);
+COMMIT;
+BEGIN TRAN;
+UPDATE dbo.TxDemo SET Amount=0;
+ROLLBACK;
+SELECT * FROM dbo.TxDemo;
+BEGIN TRAN;
+UPDATE dbo.TxDemo SET Amount=110 WHERE ID=1;
+SAVE TRANSACTION BeforeSecond;
+UPDATE dbo.TxDemo SET Amount=220 WHERE ID=2;
+ROLLBACK TRANSACTION BeforeSecond;
+SELECT *,@@TRANCOUNT AS TranDepth FROM dbo.TxDemo;
+COMMIT;
+BEGIN TRAN;
+SELECT @@TRANCOUNT AS OuterDepth;
+BEGIN TRAN;
+UPDATE dbo.TxDemo SET Amount=120 WHERE ID=1;
+SELECT @@TRANCOUNT AS InnerDepth;
+COMMIT;
+SELECT @@TRANCOUNT AS AfterInnerCommit;
+SELECT resource_type,request_mode,request_status FROM sys.dm_tran_locks WHERE request_session_id=@@SPID;
+ROLLBACK;
+SELECT *,@@TRANCOUNT AS FinalDepth FROM dbo.TxDemo;

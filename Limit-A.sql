@@ -1,0 +1,17 @@
+﻿:ON ERROR EXIT
+USE GS_Class;
+GO
+-- Отдельные окна. Сначала A, затем B в течение 10 секунд.
+SET XACT_ABORT ON;
+SET LOCK_TIMEOUT 30000;
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+BEGIN TRAN;
+DECLARE @n int=(SELECT COUNT(*) FROM dbo.Student WITH(UPDLOCK,INDEX(IX_Group)) WHERE IDGroup=1);
+SELECT @n AS StudentsBefore;
+WAITFOR DELAY '00:00:15';
+IF @n<25 INSERT dbo.Student([Name],Email,IDGroup,AdmissionYear)
+ VALUES(N'Участник 1','cap1@example.org',1,2026);
+COMMIT;
+SELECT COUNT(*) AS StudentsAfter FROM dbo.Student WHERE IDGroup=1;
+SET LOCK_TIMEOUT -1;
+SET TRANSACTION ISOLATION LEVEL READ COMMITTED;

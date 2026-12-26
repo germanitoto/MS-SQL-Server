@@ -1,0 +1,9 @@
+﻿:ON ERROR EXIT
+USE GS_Class;
+GO
+-- Отдельные окна. Сначала A, затем B в течение 10 секунд.
+SET XACT_ABORT ON;
+SET LOCK_TIMEOUT 30000;
+EXEC dbo.MoveWithAudit 3,1;
+SET LOCK_TIMEOUT -1;
+SET TRANSACTION ISOLATION LEVEL READ COMMITTED;

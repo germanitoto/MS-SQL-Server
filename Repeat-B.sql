@@ -1,0 +1,9 @@
+﻿:ON ERROR EXIT
+USE GS_Class;
+GO
+-- Отдельные окна. Сначала A, затем B в течение 10 секунд.
+SET XACT_ABORT ON;
+SET LOCK_TIMEOUT 30000;
+INSERT dbo.Progress VALUES(2,N'Сети',5,'20260925');
+SET LOCK_TIMEOUT -1;
+SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
